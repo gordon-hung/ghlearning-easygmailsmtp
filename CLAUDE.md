@@ -134,6 +134,8 @@ Application 層不直接相依 Infrastructure；透過 DI 注入 `IEmailSender`�
 
 整合測試使用 `WebApplicationFactory<Program>`，並透過 `UseEnvironment("Testing")` 替換 DI 服務。
 
+測試必須完全隔離：不可連線到真正的 Gmail SMTP 或任何外部服務，一律以替身取代。行覆蓋率維持 80% 以上，且 `dotnet build` 不可產生新的警告。
+
 ---
 
 ## 專案慣例
