@@ -1,4 +1,4 @@
-# CLAUDE.md — GHLearning.EasyGmailSmtp
+# CLAUDE.md — GHLearning.GmailSmtpSample
 
 ## 專案概述
 
@@ -10,17 +10,17 @@
 ## 目錄結構
 
 ```
-GHLearning.EasyGmailSmtp/
+GHLearning.GmailSmtpSample/
 ├── src/
-│   ├── GHLearning.EasyGmailSmtp.Domain/          # 值物件與領域例外
-│   ├── GHLearning.EasyGmailSmtp.Application/     # Use Case（命令 / 處理器 / 抽象介面）
-│   ├── GHLearning.EasyGmailSmtp.Infrastructure/  # SMTP 實作（MailKit）
-│   └── GHLearning.EasyGmailSmtp.WebApi/          # Minimal API 進入點、端點、合約
+│   ├── GHLearning.GmailSmtpSample.Domain/          # 值物件與領域例外
+│   ├── GHLearning.GmailSmtpSample.Application/     # Use Case（命令 / 處理器 / 抽象介面）
+│   ├── GHLearning.GmailSmtpSample.Infrastructure/  # SMTP 實作（MailKit）
+│   └── GHLearning.GmailSmtpSample.WebApi/          # Minimal API 進入點、端點、合約
 └── tests/
-    ├── GHLearning.EasyGmailSmtp.Domain.Tests/
-    ├── GHLearning.EasyGmailSmtp.Application.Tests/
-    ├── GHLearning.EasyGmailSmtp.Infrastructure.Tests/
-    └── GHLearning.EasyGmailSmtp.WebApi.Tests/    # 整合測試（WebApplicationFactory）
+    ├── GHLearning.GmailSmtpSample.Domain.Tests/
+    ├── GHLearning.GmailSmtpSample.Application.Tests/
+    ├── GHLearning.GmailSmtpSample.Infrastructure.Tests/
+    └── GHLearning.GmailSmtpSample.WebApi.Tests/    # 整合測試（WebApplicationFactory）
 ```
 
 ---
@@ -35,13 +35,13 @@ dotnet build
 dotnet test
 
 # 僅執行特定層的測試
-dotnet test tests/GHLearning.EasyGmailSmtp.Domain.Tests
-dotnet test tests/GHLearning.EasyGmailSmtp.Application.Tests
-dotnet test tests/GHLearning.EasyGmailSmtp.Infrastructure.Tests
-dotnet test tests/GHLearning.EasyGmailSmtp.WebApi.Tests
+dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests
+dotnet test tests/GHLearning.GmailSmtpSample.Application.Tests
+dotnet test tests/GHLearning.GmailSmtpSample.Infrastructure.Tests
+dotnet test tests/GHLearning.GmailSmtpSample.WebApi.Tests
 
 # 啟動 API（含 Swagger UI）
-dotnet run --project src/GHLearning.EasyGmailSmtp.WebApi
+dotnet run --project src/GHLearning.GmailSmtpSample.WebApi
 ```
 
 API 啟動後 Swagger UI 位於 `http://localhost:<port>/swagger`。
@@ -50,7 +50,7 @@ API 啟動後 Swagger UI 位於 `http://localhost:<port>/swagger`。
 
 ## 架構層說明
 
-### Domain（`GHLearning.EasyGmailSmtp.Domain`）
+### Domain（`GHLearning.GmailSmtpSample.Domain`）
 
 純領域模型，零外部相依。
 
@@ -63,7 +63,7 @@ API 啟動後 Swagger UI 位於 `http://localhost:<port>/swagger`。
 
 驗證失敗拋出對應的 `Invalid*Exception`（繼承自 `Exception`，非 `ApplicationException`）。
 
-### Application（`GHLearning.EasyGmailSmtp.Application`）
+### Application（`GHLearning.GmailSmtpSample.Application`）
 
 | 型別 | 用途 |
 |------|------|
@@ -73,7 +73,7 @@ API 啟動後 Swagger UI 位於 `http://localhost:<port>/swagger`。
 
 Application 層不直接相依 Infrastructure；透過 DI 注入 `IEmailSender`。
 
-### Infrastructure（`GHLearning.EasyGmailSmtp.Infrastructure`）
+### Infrastructure（`GHLearning.GmailSmtpSample.Infrastructure`）
 
 | 型別 | 用途 |
 |------|------|
@@ -89,7 +89,7 @@ Application 層不直接相依 Infrastructure；透過 DI 注入 `IEmailSender`�
 
 混用（例如 Port 587 + UseSsl true）會造成 `SslHandshakeException`，**兩者必須成對設定**。
 
-### WebApi（`GHLearning.EasyGmailSmtp.WebApi`）
+### WebApi（`GHLearning.GmailSmtpSample.WebApi`）
 
 - Minimal API，路由群組：`/api/emails`
 - 端點：`POST /api/emails`
@@ -100,7 +100,7 @@ Application 層不直接相依 Infrastructure；透過 DI 注入 `IEmailSender`�
 
 ## 設定檔
 
-### `appsettings.json`（`src/GHLearning.EasyGmailSmtp.WebApi/`）
+### `appsettings.json`（`src/GHLearning.GmailSmtpSample.WebApi/`）
 
 ```json
 {

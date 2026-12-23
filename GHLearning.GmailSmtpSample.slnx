@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GHLearning.GmailSmtpSample.Application/GHLearning.GmailSmtpSample.Application.csproj" />
+    <Project Path="src/GHLearning.GmailSmtpSample.Domain/GHLearning.GmailSmtpSample.Domain.csproj" />
+    <Project Path="src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj" />
+    <Project Path="src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GHLearning.GmailSmtpSample.Application.Tests/GHLearning.GmailSmtpSample.Application.Tests.csproj" />
+    <Project Path="tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj" />
+    <Project Path="tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/GHLearning.GmailSmtpSample.Infrastructure.Tests.csproj" />
+    <Project Path="tests/GHLearning.GmailSmtpSample.WebApi.Tests/GHLearning.GmailSmtpSample.WebApi.Tests.csproj" />
+  </Folder>
+</Solution>
