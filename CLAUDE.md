@@ -2,7 +2,7 @@
 
 ## 專案概述
 
-一個以 .NET 10 / ASP.NET Core Minimal API 實作的電子郵件發送服務，採用 Clean Architecture 分層。
+一個以 .NET 11 / ASP.NET Core Minimal API 實作的電子郵件發送服務，採用 Clean Architecture 分層。
 唯一的 Use Case 是 `POST /api/emails`，透過 Google Gmail SMTP 寄出純文字信件。
 
 ---
@@ -145,3 +145,4 @@ Application 層不直接相依 Infrastructure；透過 DI 注入 `IEmailSender`�
 - `LangVersion = latest`：使用最新 C# 語言版本
 - 所有 public 類別皆為 `sealed`，除非明確需要繼承
 - 不使用 MediatR 或其他中介框架；命令處理器直接由 DI 注入至端點
+- `README.md`（英文）與 `README.zh-TW.md`（繁體中文）內容須同步更新

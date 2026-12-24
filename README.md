@@ -1,66 +1,63 @@
 # ghlearning-gmail-smtp-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-gmail-smtp-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-gmail-smtp-sample/actions/workflows/dotnet.yml)
+[![.NET](https://github.com/gordon-hung/ghlearning-gmail-smtp-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-gmail-smtp-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-gmail-smtp-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-gmail-smtp-sample/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/ghlearning-gmail-smtp-sample)
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-gmail-smtp-sample)
+**English** | [繁體中文](README.zh-TW.md)
 
-[![codecov](https://codecov.io/gh/gordon-hung/ghlearning-gmail-smtp-sample/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/ghlearning-gmail-smtp-sample)
-
-
-一個以 **.NET 11 / ASP.NET Core Minimal API** 實作的輕量電子郵件發送服務，採用 **Clean Architecture** 分層設計。
-透過 Google Gmail SMTP 寄出純文字信件，唯一的對外端點是 `POST /api/emails`。
+A lightweight email-sending service built with **.NET 11 / ASP.NET Core Minimal API** and organised with **Clean Architecture**.
+It sends plain-text email through Google Gmail SMTP, and its only public endpoint is `POST /api/emails`.
 
 ---
 
-## ✨ 特色
+## ✨ Features
 
-- **Clean Architecture 四層分層**：Domain / Application / Infrastructure / WebApi，相依方向由外而內。
-- **Minimal API**：無控制器，端點以路由群組註冊。
-- **領域驗證集中於值物件**：地址、主旨、內文各自封裝驗證規則。
-- **明確的錯誤語意**：驗證失敗回 `400`、基礎設施（SMTP）失敗回 `502`，例外不外洩。
-- **完整測試覆蓋**：四層皆有對應測試專案，含 `WebApplicationFactory` 整合測試。
-- **嚴格編譯規範**：`TreatWarningsAsErrors`、`Nullable enable`、`LangVersion latest`。
+- **Four Clean Architecture layers**: Domain / Application / Infrastructure / WebApi, with dependencies pointing inwards.
+- **Minimal API**: no controllers; endpoints are registered through a route group.
+- **Domain validation lives in value objects**: address, subject and body each encapsulate their own rules.
+- **Clear error semantics**: validation failures return `400`, infrastructure (SMTP) failures return `502`, and exceptions never leak out.
+- **Tests for every layer**: each of the four layers has its own test project, including `WebApplicationFactory` integration tests.
+- **Strict compilation**: `TreatWarningsAsErrors`, `Nullable enable` and `LangVersion latest`.
 
 ---
 
-## 🏗️ 架構
+## 🏗️ Architecture
 
 ```
 GHLearning.GmailSmtpSample/
 ├── src/
-│   ├── GHLearning.GmailSmtpSample.Domain/          # 值物件與領域例外（零外部相依）
-│   ├── GHLearning.GmailSmtpSample.Application/     # Use Case：命令 / 處理器 / 抽象介面
-│   ├── GHLearning.GmailSmtpSample.Infrastructure/  # SMTP 實作（MailKit / MimeKit）
-│   └── GHLearning.GmailSmtpSample.WebApi/          # Minimal API 進入點、端點、合約
+│   ├── GHLearning.GmailSmtpSample.Domain/          # Value objects and domain exceptions (no external dependencies)
+│   ├── GHLearning.GmailSmtpSample.Application/     # Use case: command / handler / abstractions
+│   ├── GHLearning.GmailSmtpSample.Infrastructure/  # SMTP implementation (MailKit / MimeKit)
+│   └── GHLearning.GmailSmtpSample.WebApi/          # Minimal API entry point, endpoints, contracts
 └── tests/
     ├── GHLearning.GmailSmtpSample.Domain.Tests/
     ├── GHLearning.GmailSmtpSample.Application.Tests/
     ├── GHLearning.GmailSmtpSample.Infrastructure.Tests/
-    └── GHLearning.GmailSmtpSample.WebApi.Tests/    # 整合測試（WebApplicationFactory<Program>）
+    └── GHLearning.GmailSmtpSample.WebApi.Tests/    # Integration tests (WebApplicationFactory<Program>)
 ```
 
-| 層 | 職責 | 關鍵型別 |
-|----|------|----------|
-| **Domain** | 純領域模型與驗證 | `EmailAddress`、`EmailSubject`、`EmailBody`、`EmailMessage` |
-| **Application** | 協調 Use Case | `IEmailSender`、`SendEmailCommand`、`SendEmailCommandHandler` |
-| **Infrastructure** | 對外整合 | `SmtpOptions`、`ISmtpClientFactory`、`GoogleSmtpEmailSender` |
-| **WebApi** | HTTP 端點與合約 | `EmailEndpoints`、`SendEmailRequest`、`SendEmailResponse` |
+| Layer | Responsibility | Key types |
+|-------|----------------|-----------|
+| **Domain** | Pure domain model and validation | `EmailAddress`, `EmailSubject`, `EmailBody`, `EmailMessage` |
+| **Application** | Coordinates the use case | `IEmailSender`, `SendEmailCommand`, `SendEmailCommandHandler` |
+| **Infrastructure** | External integration | `SmtpOptions`, `ISmtpClientFactory`, `GoogleSmtpEmailSender` |
+| **WebApi** | HTTP endpoints and contracts | `EmailEndpoints`, `SendEmailRequest`, `SendEmailResponse` |
 
-> Application 層不直接相依 Infrastructure，`IEmailSender` 透過 DI 注入。
-> `SmtpClient` 為有狀態連線資源，由 `ISmtpClientFactory` 在每次寄信時建立並以 `using` 確定性釋放。
+> The Application layer does not depend on Infrastructure directly; `IEmailSender` is injected through DI.
+> `SmtpClient` is a stateful connection resource, so `ISmtpClientFactory` creates one per email and `using` releases it deterministically.
 
 ---
 
-## 🚀 快速開始
+## 🚀 Quick start
 
-### 先決條件
+### Prerequisites
 
 - [.NET 11 SDK](https://dotnet.microsoft.com/)
-- 一組 Gmail 帳號與 **App Password**（16 碼應用程式密碼）
+- A Gmail account with an **App Password** (16 characters)
 
-### 設定憑證
+### Configure credentials
 
-編輯 `src/GHLearning.GmailSmtpSample.WebApi/appsettings.json` 的 `Smtp` 區段：
+Edit the `Smtp` section of `src/GHLearning.GmailSmtpSample.WebApi/appsettings.json`:
 
 ```json
 {
@@ -78,30 +75,30 @@ GHLearning.GmailSmtpSample/
 ```
 
 > [!IMPORTANT]
-> - `Password` 必須是 Google **App Password**（16 碼），而非 Gmail 登入密碼。
->   Google 自 2024 年起已停止接受一般密碼登入 SMTP。
-> - `appsettings.json` 含憑證，**請勿提交至版本控制**。
+> - `Password` must be a Google **App Password** (16 characters), not your Gmail sign-in password.
+>   Google stopped accepting regular passwords for SMTP in 2024.
+> - Once `appsettings.json` contains real credentials, **do not commit it to version control**.
 
-#### Gmail SMTP Port 與 SSL 必須成對
+#### Gmail SMTP port and SSL must be paired
 
-| Port | UseSsl | 連線方式 |
-|------|--------|----------|
-| `465` | `true`  | `SslOnConnect`（建議） |
+| Port | UseSsl | Connection |
+|------|--------|------------|
+| `465` | `true`  | `SslOnConnect` (recommended) |
 | `587` | `false` | `StartTls` |
 
-> 混用（例如 Port `587` + UseSsl `true`）會造成 `SslHandshakeException`，兩者必須成對設定。
+> Mixing them (for example port `587` with UseSsl `true`) causes an `SslHandshakeException`; always set the two together.
 
-### 建置與執行
+### Build and run
 
 ```bash
-# 還原並建置整個方案
+# Restore and build the whole solution
 dotnet build
 
-# 啟動 API（含 Swagger UI）
+# Start the API (with Swagger UI)
 dotnet run --project src/GHLearning.GmailSmtpSample.WebApi
 ```
 
-啟動後，於開發環境開啟 Swagger UI：`http://localhost:<port>/swagger`
+Then open Swagger UI in the Development environment: `http://localhost:<port>/swagger`
 
 ---
 
@@ -109,9 +106,9 @@ dotnet run --project src/GHLearning.GmailSmtpSample.WebApi
 
 ### `POST /api/emails`
 
-寄出一封純文字電子郵件。
+Sends one plain-text email.
 
-**Request Body**
+**Request body**
 
 ```json
 {
@@ -121,17 +118,17 @@ dotnet run --project src/GHLearning.GmailSmtpSample.WebApi
 }
 ```
 
-**回應**
+**Responses**
 
-| 狀態碼 | 意義 | Body |
-|--------|------|------|
-| `200 OK` | 寄送成功 | `{ "success": true, "error": null }` |
-| `400 Bad Request` | 欄位驗證失敗（地址 / 主旨 / 內文） | `{ "success": false, "error": "<原因>" }` |
-| `502 Bad Gateway` | SMTP 等基礎設施錯誤 | `{ "success": false, "error": "Failed to send the email. Please check the server logs." }` |
+| Status | Meaning | Body |
+|--------|---------|------|
+| `200 OK` | Sent | `{ "success": true, "error": null }` |
+| `400 Bad Request` | Validation failed (address / subject / body) | `{ "success": false, "error": "<reason>" }` |
+| `502 Bad Gateway` | Infrastructure error such as SMTP | `{ "success": false, "error": "Failed to send the email. Please check the server logs." }` |
 
-> `502` 時不會洩漏內部例外細節，完整錯誤會記錄至 logger。
+> A `502` never exposes internal exception details; the full error is written to the logger.
 
-**範例（cURL）**
+**Example (cURL)**
 
 ```bash
 curl -X POST http://localhost:<port>/api/emails \
@@ -145,53 +142,53 @@ curl -X POST http://localhost:<port>/api/emails \
 
 ---
 
-## ✅ 驗證規則
+## ✅ Validation rules
 
-| 值物件 | 規則 | 失敗例外 |
-|--------|------|----------|
-| `EmailAddress` | 以 `MailAddress` 解析；host 須含 `.` | `InvalidEmailAddressException` |
-| `EmailSubject` | 不可空白；最大 200 字元 | `InvalidEmailSubjectException` |
-| `EmailBody` | 不可空白 | `InvalidEmailBodyException` |
+| Value object | Rule | Exception on failure |
+|--------------|------|----------------------|
+| `EmailAddress` | Parsed with `MailAddress`; the host must contain `.` | `InvalidEmailAddressException` |
+| `EmailSubject` | Must not be blank; at most 200 characters | `InvalidEmailSubjectException` |
+| `EmailBody` | Must not be blank | `InvalidEmailBodyException` |
 
-所有驗證例外皆繼承自 `EmailValidationException`，端點據此統一回傳 `400`。
+All validation exceptions derive from `EmailValidationException`, which the endpoint maps to `400`.
 
 ---
 
-## 🧪 測試
+## 🧪 Tests
 
 ```bash
-# 執行所有測試
+# Run all tests
 dotnet test
 
-# 僅執行特定層
+# Run a single layer
 dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests
 dotnet test tests/GHLearning.GmailSmtpSample.Application.Tests
 dotnet test tests/GHLearning.GmailSmtpSample.Infrastructure.Tests
 dotnet test tests/GHLearning.GmailSmtpSample.WebApi.Tests
 ```
 
-| 套件 | 用途 |
-|------|------|
-| `xunit.v3` | 測試框架 |
-| `NSubstitute` | Mock 框架 |
-| `Microsoft.AspNetCore.Mvc.Testing` | WebApi 整合測試 |
+| Package | Purpose |
+|---------|---------|
+| `xunit.v3` | Test framework |
+| `NSubstitute` | Mocking framework |
+| `Microsoft.AspNetCore.Mvc.Testing` | WebApi integration tests |
 
-整合測試使用 `WebApplicationFactory<Program>`，並透過 `UseEnvironment("Testing")` 替換 DI 服務。
+Integration tests use `WebApplicationFactory<Program>` with `UseEnvironment("Testing")` and replace services in DI.
 
 ---
 
-## 🛠️ 技術棧
+## 🛠️ Tech stack
 
 - **.NET 11** / ASP.NET Core Minimal API
-- **MailKit / MimeKit** — SMTP 連線與郵件組裝
-- **Microsoft.AspNetCore.OpenApi** + **Swashbuckle.AspNetCore.SwaggerUI** — OpenAPI 文件與 Swagger UI
+- **MailKit / MimeKit** — SMTP connection and message composition
+- **Microsoft.AspNetCore.OpenApi** + **Swashbuckle.AspNetCore.SwaggerUI** — OpenAPI document and Swagger UI
 
 ---
 
-## 📐 專案慣例
+## 📐 Conventions
 
-- `TreatWarningsAsErrors = true`：所有警告視為錯誤。
-- `Nullable = enable`：啟用可為 null 的參考型別分析。
-- `LangVersion = latest`：使用最新 C# 語言版本。
-- 所有 public 類別預設為 `sealed`，除非明確需要繼承。
-- 不使用 MediatR 等中介框架；命令處理器直接由 DI 注入至端點。
+- `TreatWarningsAsErrors = true`: every warning is an error.
+- `Nullable = enable`: nullable reference type analysis is on.
+- `LangVersion = latest`: uses the latest C# language version.
+- Public classes are `sealed` by default unless inheritance is clearly needed.
+- No mediator framework such as MediatR; the command handler is injected into the endpoint directly by DI.
