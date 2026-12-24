@@ -7,7 +7,7 @@
 [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-gmail-smtp-sample/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/ghlearning-gmail-smtp-sample)
 
 
-一個以 **.NET 10 / ASP.NET Core Minimal API** 實作的輕量電子郵件發送服務，採用 **Clean Architecture** 分層設計。
+一個以 **.NET 11 / ASP.NET Core Minimal API** 實作的輕量電子郵件發送服務，採用 **Clean Architecture** 分層設計。
 透過 Google Gmail SMTP 寄出純文字信件，唯一的對外端點是 `POST /api/emails`。
 
 ---
@@ -55,7 +55,7 @@ GHLearning.GmailSmtpSample/
 
 ### 先決條件
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/)
+- [.NET 11 SDK](https://dotnet.microsoft.com/)
 - 一組 Gmail 帳號與 **App Password**（16 碼應用程式密碼）
 
 ### 設定憑證
@@ -182,7 +182,7 @@ dotnet test tests/GHLearning.GmailSmtpSample.WebApi.Tests
 
 ## 🛠️ 技術棧
 
-- **.NET 10** / ASP.NET Core Minimal API
+- **.NET 11** / ASP.NET Core Minimal API
 - **MailKit / MimeKit** — SMTP 連線與郵件組裝
 - **Microsoft.AspNetCore.OpenApi** + **Swashbuckle.AspNetCore.SwaggerUI** — OpenAPI 文件與 Swagger UI
 
